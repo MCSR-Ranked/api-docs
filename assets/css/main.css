@@ -365,6 +365,13 @@ ul.notifications > li {
  ********************/
 .sidebar {
   z-index: 9; }
+  .sidebar .sidebar-scroll {
+    height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #5A6678 transparent; }
   .sidebar .nav > li > a {
     padding: 18px 30px;
     color: #AEB7C2;
