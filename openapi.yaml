@@ -748,8 +748,11 @@ components:
           $ref: '#/components/schemas/Date'
         data:
           type: array
+          description: Older seasonResult achievements use strings for the season number and rank, while newer ones use integers.
           items:
-            type: string
+            type:
+              - string
+              - integer
         level:
           type: integer
         value:
@@ -900,12 +903,26 @@ components:
       required:
         - last
         - highest
+        - phaseHighest
         - lowest
         - phases
       properties:
         last:
-          $ref: '#/components/schemas/SeasonStanding'
+          allOf:
+            - $ref: '#/components/schemas/SeasonStanding'
+            - type: object
+              required:
+                - percentile
+              properties:
+                percentile:
+                  type:
+                    - number
+                    - 'null'
         highest:
+          type:
+            - integer
+            - 'null'
+        phaseHighest:
           type:
             - integer
             - 'null'
@@ -1323,7 +1340,21 @@ components:
             - seasonResult
           properties:
             seasonResult:
-              $ref: '#/components/schemas/SeasonStanding'
+              allOf:
+                - $ref: '#/components/schemas/SeasonStanding'
+                - type: object
+                  required:
+                    - highest
+                    - phaseHighest
+                  properties:
+                    highest:
+                      type:
+                        - integer
+                        - 'null'
+                    phaseHighest:
+                      type:
+                        - integer
+                        - 'null'
     Leaderboard:
       type: object
       required:
